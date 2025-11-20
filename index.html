@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio Anggun - Pelajar Akuntansi</title>
+    <!-- Memuat Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Memuat Font Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <!-- Icon untuk menu mobile -->
+    <script src="https://unpkg.com/lucide-react@latest/dist/umd/lucide-react.js"></script>
+    <script>
+        // Konfigurasi Tailwind untuk font Inter
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'sans': ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        'space-dark': '#0a192f', // Biru sangat gelap untuk background
+                        'space-light': '#172a45', // Biru sedikit lebih terang
+                        'accent-blue': '#64ffda', // Aksen (sedikit ke teal, tapi cerah)
+                        'accent-bright': '#57cbff', // Biru cerah
+                        'slate-light': '#ccd6f6', // Teks terang
+                        'slate-dark': '#8892b0',  // Teks redup
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Background gradasi dan bintang-bintang statis */
+        body {
+            background-color: #0a192f;
+            background-image: 
+                radial-gradient(white 0.5px, transparent 0.5px),
+                radial-gradient(white 0.5px, #0a192f 0.5px);
+            background-size: 30px 30px, 150px 150px;
+            background-position: 0 0, 80px 80px;
+        }
+        /* Efek glow untuk card */
+        .card-glow {
+            box-shadow: 0 0 15px rgba(87, 203, 255, 0.1), 0 0 5px rgba(87, 203, 255, 0.05);
+        }
+        .card-glow:hover {
+            box-shadow: 0 0 30px rgba(87, 203, 255, 0.2), 0 0 10px rgba(87, 203, 255, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-space-dark text-slate-light font-sans antialiased relative">
+
+    <!-- Container Utama -->
+    <div class="relative z-10">
+
+        <!-- Header / Navigasi -->
+        <header class="sticky top-0 z-50 w-full bg-space-dark/80 backdrop-blur-md shadow-lg shadow-black/20">
+            <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+                <!-- Logo / Nama -->
+                <a href="#" class="text-xl font-bold text-accent-bright tracking-wider">
+                    A.
+                </a>
+                
+                <!-- Menu Desktop -->
+                <div class="hidden md:flex space-x-8">
+                    <a href="#hero" class="text-slate-dark hover:text-accent-bright transition duration-300">Beranda</a>
+                    <a href="#about" class="text-slate-dark hover:text-accent-bright transition duration-300">Tentang Saya</a>
+                    <a href="#education" class="text-slate-dark hover:text-accent-bright transition duration-300">Pendidikan</a>
+                    <a href="#contact" class="text-slate-dark hover:text-accent-bright transition duration-300">Kontak</a>
+                </div>
+
+                <!-- Tombol Menu Mobile -->
+                <button id="menu-btn" class="md:hidden z-50">
+                    <svg id="menu-icon-open" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-accent-bright"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+                    <svg id="menu-icon-close" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-accent-bright hidden"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                </button>
+            </nav>
+
+            <!-- Menu Mobile (Dropdown) -->
+            <div id="mobile-menu" class="hidden md:hidden absolute top-full left-0 w-full bg-space-light shadow-xl">
+                <a href="#hero" class="block px-6 py-4 text-slate-light hover:bg-space-dark transition duration-300">Beranda</a>
+                <a href="#about" class="block px-6 py-4 text-slate-light hover:bg-space-dark transition duration-300">Tentang Saya</a>
+                <a href="#education" class="block px-6 py-4 text-slate-light hover:bg-space-dark transition duration-300">Pendidikan</a>
+                <a href="#contact" class="block px-6 py-4 text-slate-light hover:bg-space-dark transition duration-300">Kontak</a>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="container mx-auto px-6">
+
+            <!-- Bagian Hero -->
+            <section id="hero" class="min-h-screen flex items-center pt-16 pb-20 -mt-16">
+                <div class="w-full">
+                    <p class="text-lg text-accent-bright mb-4">Halo, perkenalkan, saya</p>
+                    <h1 class="text-5xl md:text-7xl font-black text-slate-light mb-4">Anggun.</h1>
+                    <h2 class="text-4xl md:text-6xl font-bold text-slate-dark mb-8">
+                        Saya seorang <span id="typewriter"></span>
+                    </h2>
+                    <p class="max-w-xl text-lg text-slate-dark mb-10">
+                        Saya seorang pelajar akuntansi yang bersemangat, dengan ketertarikan pada detail, angka, dan ketertiban. Selamat datang di portofolio saya!
+                    </p>
+                    <a href="#about" class="px-8 py-4 bg-transparent border-2 border-accent-bright text-accent-bright rounded-lg font-semibold hover:bg-accent-bright/10 transition duration-300">
+                        Lihat Lebih Jauh
+                    </a>
+                </div>
+            </section>
+
+            <!-- Bagian Tentang Saya -->
+            <section id="about" class="py-24">
+                <h2 class="text-3xl font-bold text-center text-slate-light mb-12">
+                    <span class="text-accent-bright">01.</span> Tentang Saya
+                </h2>
+                <div class="bg-space-light/80 backdrop-blur-sm card-glow rounded-xl p-8 md:p-12 shadow-lg transition-all duration-300">
+                    <div class="grid md:grid-cols-3 gap-8 items-center">
+                        <div class="md:col-span-2 space-y-4 text-lg text-slate-dark">
+                            <p>
+                                Sebagai seorang pelajar di <strong class="text-slate-light">SMK Dewi Sartika</strong> jurusan Akuntansi, saya mendedikasikan diri untuk memahami dunia keuangan dan pembukuan. 
+                            </p>
+                            <p>
+                                Saya percaya bahwa ketelitian dan integritas adalah kunci utama dalam bidang ini. Saya aktif belajar dan selalu ingin tahu tentang teknologi baru yang dapat membantu pekerjaan di bidang akuntansi.
+                            </p>
+                            <p>
+                                Di luar jam sekolah, saya senang mengeksplorasi hal-hal baru dan terus mengasah kemampuan analitis saya.
+                            </p>
+                        </div>
+                        <!-- Placeholder Gambar "Planet" -->
+                        <div class="md:col-span-1 flex justify-center items-center">
+                            <div class="w-48 h-48 md:w-64 md:h-64 bg-gradient-to-br from-blue-500 to-purple-600 rounded-full flex items-center justify-center animate-float">
+                                <div class="w-40 h-40 md:w-56 md:h-56 bg-gradient-to-tl from-blue-400 to-purple-500 rounded-full opacity-75"></div>
+                                <!-- Ceritanya ini bulan/satelit kecil -->
+                                <div class="absolute w-8 h-8 bg-slate-light rounded-full -top-4 -right-4 opacity-50 animate-pulse-slow"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Bagian Pendidikan -->
+            <section id="education" class="py-24">
+                <h2 class="text-3xl font-bold text-center text-slate-light mb-12">
+                    <span class="text-accent-bright">02.</span> Riwayat Pendidikan
+                </h2>
+                <div class="max-w-2xl mx-auto">
+                    <!-- Card Pendidikan -->
+                    <div class="bg-space-light/80 backdrop-blur-sm card-glow rounded-xl p-8 shadow-lg transition-all duration-300 relative overflow-hidden border-l-4 border-accent-bright">
+                        <h3 class="text-2xl font-bold text-slate-light mb-2">SMK Dewi Sartika</h3>
+                        <p class="text-lg text-accent-bright font-semibold mb-3">Jurusan: Akuntansi</p>
+                        <p class="text-slate-dark text-md mb-4">
+                            Mempelajari dasar-dasar akuntansi, pembukuan, perpajakan, dan aplikasi komputer akuntansi (seperti MYOB/Accurate).
+                        </p>
+                        <p class="text-sm text-slate-dark italic">(Tahun Masuk - Sekarang)</p>
+
+                        <!-- Dekorasi "orbit" -->
+                        <div class="absolute -top-10 -right-10 w-32 h-32 border-2 border-blue-800/50 rounded-full"></div>
+                        <div class="absolute -top-8 -right-8 w-24 h-24 border border-blue-800/50 rounded-full"></div>
+                    </div>
+                    <!-- Anda bisa menambahkan card lain di sini jika ada -->
+                </div>
+            </section>
+
+            <!-- Bagian Kontak -->
+            <section id="contact" class="py-24 text-center">
+                <h2 class="text-3xl font-bold text-slate-light mb-4">
+                    <span class="text-accent-bright">03.</span> Hubungi Saya
+                </h2>
+                <p class="text-lg text-slate-dark max-w-lg mx-auto mb-10">
+                    Saat ini saya sedang fokus belajar, namun saya terbuka untuk diskusi atau kesempatan magang. Jangan ragu untuk menghubungi saya!
+                </p>
+                <a href="mailto:emailanda@gmail.com" class="px-10 py-4 bg-transparent border-2 border-accent-bright text-accent-bright rounded-lg font-semibold hover:bg-accent-bright/10 transition duration-300">
+                    Kirim Email
+                </a>
+            </section>
+
+        </main>
+
+        <!-- Footer -->
+        <footer class="py-8 text-center border-t border-gray-800/50 mt-20">
+            <p class="text-slate-dark">
+                Dirancang & Dibuat oleh Anggun (dengan bantuan AI).
+            </p>
+        </footer>
+
+    </div>
+
+
+    <script>
+        // --- Skrip untuk Menu Mobile ---
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const iconOpen = document.getElementById('menu-icon-open');
+        const iconClose = document.getElementById('menu-icon-close');
+
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            iconOpen.classList.toggle('hidden');
+            iconClose.classList.toggle('hidden');
+        });
+
+        // Menutup menu saat link di-klik
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                iconOpen.classList.remove('hidden');
+                iconClose.classList.add('hidden');
+            });
+        });
+
+        // --- Skrip untuk Efek Typewriter ---
+        const typewriterElement = document.getElementById('typewriter');
+        const words = ["Pelajar Akuntansi", "Penuh Semangat", "Siap Belajar"];
+        let wordIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+
+        function type() {
+            const currentWord = words[wordIndex];
+            const speed = isDeleting ? 100 : 150;
+
+            // Tampilkan teks
+            typewriterElement.textContent = currentWord.substring(0, charIndex);
+
+            if (isDeleting) {
+                // Proses menghapus
+                charIndex--;
+                if (charIndex === 0) {
+                    isDeleting = false;
+                    wordIndex = (wordIndex + 1) % words.length;
+                }
+            } else {
+                // Proses mengetik
+                charIndex++;
+                if (charIndex === currentWord.length) {
+                    // Jeda sebelum menghapus
+                    setTimeout(() => { isDeleting = true; }, 2000);
+                }
+            }
+
+            setTimeout(type, speed);
+        }
+
+        // Mulai efek typewriter saat halaman dimuat
+        document.addEventListener('DOMContentLoaded', type);
+
+    </script>
+
+</body>
+</html>
